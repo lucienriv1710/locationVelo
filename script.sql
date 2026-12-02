@@ -18,7 +18,7 @@ CREATE TABLE IF NOT EXISTS `bikes` (
     `registration_number` VARCHAR(50) NOT NULL,
     `availability` TINYINT(1) DEFAULT NULL,
     `photo` VARCHAR(255) DEFAULT NULL,
-    PRIMARY KEY (`bike_id`),
+    PRIMARY KEY (`bike_id`)
 ) ENGINE=InnoDB;
 
 CREATE TABLE IF NOT EXISTS `reservations` (
