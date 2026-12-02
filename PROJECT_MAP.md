@@ -46,7 +46,7 @@ Sujet complet : `location_de_velos.pdf`.
 | Fichier / dossier | Rôle |
 |---|---|
 | `public/assets/css/style.css` | CSS natif responsive (mobile first, sans bibliothèque). Variables `:root`, `.container`, `.header`/`.nav`, `.grid` (1 col → 2 cols ≥ 768px → 3 cols ≥ 1024px), `.card`, formulaires, `.btn`/`.btn-danger`, `.table-wrapper` (défilement horizontal), `.alert`, `.badge-pending/accepted/rejected`. |
-| `public/assets/js/`, `img/bikes/` | JS (AJAX) et photos des vélos — vides. |
+| `public/assets/js/`, `public/assets/img/bikes/` | JS (AJAX) et photos des vélos (uploadées par `BikeController`). |
 
 ## Base de données (`location_velo`)
 

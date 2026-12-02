@@ -35,7 +35,7 @@
                 <tr>
                     <td>
                         <?php if (!empty($b['photo'])): ?>
-                            <img src="assets/img/bikes/<?= rawurlencode($b['photo']) ?>"alt="Vélo <?= htmlspecialchars($b['registration_number'], ENT_QUOTES, 'UTF-8') ?>">
+                            <img src="public/assets/img/bikes/<?= rawurlencode($b['photo']) ?>" alt="Vélo <?= htmlspecialchars($b['registration_number'], ENT_QUOTES, 'UTF-8') ?>">
                         <?php else: ?>
                             Aucune photo
                         <?php endif; ?>

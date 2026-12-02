@@ -44,7 +44,7 @@ class BikeController
                         $erreur = 'La photo doit être au format JPG, PNG ou WEBP';
                     } else {
                         $filename = bin2hex(random_bytes(16)) . '.' . $extensions[$mimeType];
-                        $uploadDirectory = dirname(__DIR__, 2) . '/assets/img/bikes';
+                        $uploadDirectory = dirname(__DIR__, 2) . '/public/assets/img/bikes';
                         if (!is_dir($uploadDirectory) && !mkdir($uploadDirectory, 0755, true) && !is_dir($uploadDirectory)) {
                             throw new \RuntimeException('Impossible de créer le dossier de photos.');
                         }

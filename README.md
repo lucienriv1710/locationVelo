@@ -31,4 +31,4 @@ Prérequis : PHP 8.1+, Composer, MySQL (MAMP).
 Les contrôleurs sont dans `app/Controllers`, l'accès aux données dans
 `app/Models`, les vues dans `app/Views` et la connexion PDO dans
 `app/Database/Database.php`. Les photos des vélos sont enregistrées dans
-`assets/img/bikes` ; elles sont limitées à 5 Mo et aux formats JPG, PNG et WEBP.
+`public/assets/img/bikes` ; elles sont limitées à 5 Mo et aux formats JPG, PNG et WEBP.
