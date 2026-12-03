@@ -1,4 +1,12 @@
-
+<?php
+/*
+ * VUE : formulaire de connexion des employés.
+ * Variable reçue du contrôleur (AuthController::login) : $erreur (message, vide s'il n'y en a pas).
+ *
+ * Rappel sécurité : tout texte venant de la base ou de l'utilisateur passe par htmlspecialchars()
+ * avant d'être affiché, pour empêcher l'injection de code HTML/JavaScript (faille XSS).
+ */
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>

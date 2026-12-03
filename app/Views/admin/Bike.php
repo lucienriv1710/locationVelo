@@ -1,3 +1,12 @@
+<?php
+/*
+ * VUE : gestion des vélos (formulaire d'ajout + liste).
+ * Variables reçues du contrôleur (BikeController::index) : $erreur, $bikes (tableau de vélos).
+ *
+ * Rappel sécurité : tout texte venant de la base ou de l'utilisateur passe par htmlspecialchars()
+ * avant d'être affiché, pour empêcher l'injection de code HTML/JavaScript (faille XSS).
+ */
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -10,11 +19,12 @@
 <h1>Vélos</h1>
 
 <?php if ($erreur !== ''): ?>
-    <p><?= htmlspecialchars($erreur, ENT_QUOTES, 'UTF-8') ?></p>
+    <p><?= htmlspecialchars($erreur) ?></p>
 <?php endif; ?>
 
 <h2>Enregistrer un vélo</h2>
-<form method="post" action="index.php?page=bikes">
+<!-- enctype="multipart/form-data" est OBLIGATOIRE pour envoyer un fichier (la photo). -->
+<form method="post" action="index.php?page=bikes" enctype="multipart/form-data">
     <p><label>Numéro d'immatriculation <input name="registration_number" required></label></p>
     <p><label><input type="checkbox" name="availability" checked> Disponible</label></p>
     <p><label>Photo (JPG, PNG ou WEBP, 5 Mo maximum) <input type="file" name="photo"></label></p>
@@ -35,6 +45,7 @@
                 <tr>
                     <td>
                         <?php if (!empty($b['photo'])): ?>
+                            <?php /* rawurlencode : sécurise le nom du fichier dans une URL. */ ?>
                             <img src="public/assets/img/bikes/<?= rawurlencode($b['photo']) ?>" alt="Vélo <?= htmlspecialchars($b['registration_number'], ENT_QUOTES, 'UTF-8') ?>">
                         <?php else: ?>
                             Aucune photo

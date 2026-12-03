@@ -1,3 +1,12 @@
+<?php
+/*
+ * VUE : réservations en attente, avec les boutons Valider / Refuser / Supprimer.
+ * Variable reçue du contrôleur (ReservationController::index) : $reservations.
+ *
+ * Rappel sécurité : tout texte venant de la base ou de l'utilisateur passe par htmlspecialchars()
+ * avant d'être affiché, pour empêcher l'injection de code HTML/JavaScript (faille XSS).
+ */
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -10,6 +19,7 @@
 <h1>Réservations en attente</h1>
 
 <?php
+// Petite fonction pour afficher une date MySQL (2026-12-05 00:00:00) au format français (05/12/2026 00:00).
 $formaterDate = static function (?string $date): string {
     if ($date === null || trim($date) === '') {
         return 'Date indisponible';
@@ -47,11 +57,13 @@ $formaterDate = static function (?string $date): string {
                 <td><?= htmlspecialchars($formaterDate($r['end_date'] ?? null), ENT_QUOTES, 'UTF-8') ?></td>
                 <td><?= htmlspecialchars($formaterDate($r['res_date'] ?? null), ENT_QUOTES, 'UTF-8') ?></td>
                 <td>
+                    <!-- Un seul formulaire, deux boutons : la valeur de « decision » dit lequel a été cliqué. -->
                     <form method="post" action="index.php?page=reservation_process">
                         <input type="hidden" name="res_id" value="<?= (int) $r['res_id'] ?>">
                         <button type="submit" name="decision" value="accept">Valider</button>
                         <button type="submit" name="decision" value="reject">Refuser</button>
                     </form>
+                    <?php /* Suppression réservée aux administrateurs. */ ?>
                     <?php if (\App\Core\Auth::isAdmin()): ?>
                         <form method="post" action="index.php?page=reservation_delete">
                             <input type="hidden" name="res_id" value="<?= (int) $r['res_id'] ?>">

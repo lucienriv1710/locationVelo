@@ -1,3 +1,12 @@
+<?php
+/*
+ * VUE : gestion des comptes employés (liste + formulaire de création).
+ * Variables reçues du contrôleur (UserController::index) : $erreur, $users (tableau de comptes).
+ *
+ * Rappel sécurité : tout texte venant de la base ou de l'utilisateur passe par htmlspecialchars()
+ * avant d'être affiché, pour empêcher l'injection de code HTML/JavaScript (faille XSS).
+ */
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -28,6 +37,7 @@
                     <td><?= htmlspecialchars($u['login'], ENT_QUOTES, 'UTF-8') ?></td>
                     <td><?= htmlspecialchars($u['role'], ENT_QUOTES, 'UTF-8') ?></td>
                     <td>
+                        <?php /* Bouton Supprimer : visible seulement pour un admin, et jamais sur son propre compte. */ ?>
                         <?php if (\App\Core\Auth::isAdmin() && (int) $u['user_id'] !== (int) $_SESSION['user']['id']): ?>
                             <form method="post" action="index.php?page=user_delete">
                                 <input type="hidden" name="user_id" value="<?= (int) $u['user_id'] ?>">
@@ -49,6 +59,7 @@
     <p><label>Mot de passe <input type="password" name="password" required></label></p>
     <p>
         <label for="role">Rôle</label>
+        <?php /* Seul un admin peut choisir le rôle ; un employé crée forcément un employé (revérifié dans le contrôleur). */ ?>
         <?php if (\App\Core\Auth::isAdmin()): ?>
             <select id="role" name="role">
                 <option value="employee">Employé</option>
