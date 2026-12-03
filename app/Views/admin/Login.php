@@ -13,18 +13,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Connexion - Location de vélos</title>
+    <link rel="stylesheet" href="public/assets/css/style.css">
 </head>
 <body>
-    <h1>Connexion employés</h1>
+    <?php require __DIR__ . '/../layouts/public_menu.php'; ?>
+    <main class="container">
+        <section class="panel auth-panel">
+            <h1>Connexion employés</h1>
+            <p class="muted">Connecte-toi pour accéder à l’administration.</p>
 
-    <?php if ($erreur): ?>
-        <p><?= htmlspecialchars($erreur, ENT_QUOTES, 'UTF-8') ?></p>
-    <?php endif; ?>
+            <?php if ($erreur): ?>
+                <div class="alert alert-error" role="alert"><?= htmlspecialchars($erreur, ENT_QUOTES, 'UTF-8') ?></div>
+            <?php endif; ?>
 
-    <form method="post" action="index.php?page=login">
-        <p><label>Identifiant <input type="text" name="login" required></label></p>
-        <p><label>Mot de passe <input type="password" name="password" required></label></p>
-        <button type="submit">Se connecter</button>
-    </form>
+            <form method="post" action="index.php?page=login">
+                <div class="form-group">
+                    <label for="login">Identifiant</label>
+                    <input id="login" type="text" name="login" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Mot de passe</label>
+                    <input id="password" type="password" name="password" required>
+                </div>
+                <button type="submit">Se connecter</button>
+            </form>
+        </section>
+    </main>
 </body>
 </html>

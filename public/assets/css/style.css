@@ -1,158 +1,292 @@
-/* =========================================================
-   Location de vélos — CSS natif (sans bibliothèque)
-   Approche « mobile first » : les styles de base visent le
-   téléphone, les media queries ajoutent la tablette et le PC.
-   ========================================================= */
-
-/* ---------- 1. Variables (couleurs, espacements) ---------- */
 :root {
-    --color-primary: #198754;      /* vert : actions principales, en-tête */
-    --color-primary-dark: #146c43;
-    --color-danger: #dc3545;       /* refuser / supprimer */
-    --color-warning: #fd7e14;      /* en attente */
-    --color-text: #212529;
-    --color-muted: #6c757d;
-    --color-border: #dee2e6;
-    --color-bg: #f8f9fa;
-    --color-white: #ffffff;
-
-    --radius: 8px;
+    color-scheme: light;
+    --color-primary: #176b4d;
+    --color-primary-dark: #10543c;
+    --color-primary-soft: #e8f4ee;
+    --color-danger: #b42332;
+    --color-danger-soft: #fff0f1;
+    --color-warning: #9a5b00;
+    --color-warning-soft: #fff5df;
+    --color-text: #1d2925;
+    --color-muted: #63716b;
+    --color-border: #dce5df;
+    --color-bg: #f4f7f5;
+    --color-white: #fff;
+    --radius: 12px;
     --space: 1rem;
-    --max-width: 1140px;
+    --max-width: 1160px;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
-/* ---------- 2. Base ---------- */
 *,
 *::before,
 *::after {
-    box-sizing: border-box;        /* padding inclus dans la largeur */
+    box-sizing: border-box;
 }
 
 body {
+    min-width: 320px;
     margin: 0;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    line-height: 1.5;
     color: var(--color-text);
     background: var(--color-bg);
+    line-height: 1.55;
 }
 
 img {
-    max-width: 100%;               /* une image ne déborde jamais de l'écran */
     display: block;
+    max-width: 100%;
 }
 
 a {
     color: var(--color-primary);
 }
 
-/* ---------- 3. Mise en page ---------- */
+a:hover {
+    color: var(--color-primary-dark);
+}
+
 .container {
-    width: 100%;
-    max-width: var(--max-width);
-    margin: 0 auto;
-    padding-inline: var(--space);  /* marges gauche/droite uniquement */
+    width: min(100% - 2rem, var(--max-width));
+    margin-inline: auto;
 }
 
-main {
-    padding-block: calc(var(--space) * 1.5);  /* marges haut/bas uniquement */
+main.container {
+    padding-block: 2rem 3rem;
 }
 
-/* ---------- 4. En-tête et menu ---------- */
 .header {
-    background: var(--color-primary);
     color: var(--color-white);
+    background: var(--color-primary);
+    box-shadow: 0 2px 10px rgb(19 52 38 / 12%);
 }
 
 .header .container {
     display: flex;
-    flex-wrap: wrap;               /* sur téléphone, le menu passe à la ligne */
+    min-height: 72px;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: calc(var(--space) / 2);
-    padding-top: var(--space);
-    padding-bottom: var(--space);
+    gap: 0.75rem 1.5rem;
+    padding-block: 0.8rem;
 }
 
-.header a {
+.brand {
     color: var(--color-white);
+    font-size: 1.15rem;
+    font-weight: 750;
+    letter-spacing: -0.02em;
     text-decoration: none;
+}
+
+.brand:hover,
+.header a:hover {
+    color: var(--color-white);
 }
 
 .nav {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space);
+    align-items: center;
+    gap: 0.4rem;
 }
 
-/* ---------- 5. Grille de cartes (liste des vélos) ---------- */
+.nav a {
+    padding: 0.45rem 0.7rem;
+    border-radius: 8px;
+    color: var(--color-white);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.nav a:hover {
+    background: rgb(255 255 255 / 13%);
+}
+
+.nav-user {
+    padding-inline: 0.5rem;
+    color: rgb(255 255 255 / 85%);
+    font-size: 0.9rem;
+}
+
+.nav form,
+.inline-form {
+    display: inline-flex;
+    margin: 0;
+}
+
+.nav button {
+    padding: 0.45rem 0.7rem;
+    border: 1px solid rgb(255 255 255 / 50%);
+    border-radius: 8px;
+    color: var(--color-white);
+    background: transparent;
+}
+
+.nav button:hover {
+    background: rgb(255 255 255 / 13%);
+}
+
+h1,
+h2,
+h3 {
+    margin-top: 0;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+}
+
+h1 {
+    margin-bottom: 0.6rem;
+    font-size: clamp(1.8rem, 4vw, 2.45rem);
+}
+
+h2 {
+    margin-bottom: 1rem;
+    font-size: 1.35rem;
+}
+
+.page-intro {
+    margin-bottom: 1.5rem;
+}
+
+.page-intro p,
+.muted {
+    color: var(--color-muted);
+}
+
+.panel,
+.card {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-white);
+    box-shadow: 0 5px 18px rgb(26 55 41 / 5%);
+}
+
+.panel {
+    padding: clamp(1rem, 3vw, 1.5rem);
+    margin-bottom: 1.5rem;
+}
+
 .grid {
     display: grid;
-    grid-template-columns: 1fr;    /* téléphone : 1 colonne */
-    gap: var(--space);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: 1.2rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
 }
 
 .card {
-    background: var(--color-white);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
     overflow: hidden;
 }
 
 .card img {
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 10;
     object-fit: cover;
+    background: #e8eeea;
 }
 
 .card-body {
-    padding: var(--space);
+    padding: 1.1rem;
 }
 
-/* ---------- 6. Formulaires ---------- */
+.card-body p {
+    margin-top: 0;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1rem;
+}
+
 .form-group {
-    margin-bottom: var(--space);
+    min-width: 0;
+    margin-bottom: 1rem;
+}
+
+.form-group-full {
+    grid-column: 1 / -1;
 }
 
 label {
     display: block;
-    margin-bottom: 0.25rem;
-    font-weight: 600;
+    margin-bottom: 0.35rem;
+    font-weight: 650;
 }
 
 input,
 select,
 textarea {
     width: 100%;
-    padding: 0.6rem 0.75rem;
-    font: inherit;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
+    min-height: 44px;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid #cbd7cf;
+    border-radius: 8px;
+    color: var(--color-text);
     background: var(--color-white);
+    font: inherit;
+}
+
+input[type="checkbox"],
+input[type="file"] {
+    width: auto;
+    min-height: auto;
+}
+
+input[type="checkbox"] {
+    margin-right: 0.4rem;
+    accent-color: var(--color-primary);
 }
 
 input:focus,
 select:focus,
-textarea:focus {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 1px;
+textarea:focus,
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid rgb(23 107 77 / 25%);
+    outline-offset: 2px;
 }
 
-/* ---------- 7. Boutons ---------- */
-.btn {
-    display: inline-block;
+.btn,
+button {
+    display: inline-flex;
+    min-height: 42px;
+    align-items: center;
+    justify-content: center;
     padding: 0.6rem 1rem;
-    font: inherit;
-    border: none;
-    border-radius: var(--radius);
-    cursor: pointer;
-    text-align: center;
-    text-decoration: none;
+    border: 1px solid transparent;
+    border-radius: 8px;
     color: var(--color-white);
     background: var(--color-primary);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 650;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 140ms ease, transform 140ms ease;
 }
 
-.btn:hover {
+.btn:hover,
+button:hover {
+    color: var(--color-white);
     background: var(--color-primary-dark);
+}
+
+.btn:active,
+button:active {
+    transform: translateY(1px);
+}
+
+.btn-secondary {
+    border-color: var(--color-border);
+    color: var(--color-text);
+    background: var(--color-white);
+}
+
+.btn-secondary:hover {
+    color: var(--color-text);
+    background: #f0f4f1;
 }
 
 .btn-danger {
@@ -160,13 +294,66 @@ textarea:focus {
 }
 
 .btn-danger:hover {
-    filter: brightness(0.9);
-    background: var(--color-danger);
+    background: #8f1c29;
 }
 
-/* ---------- 8. Tableaux (réservations) ---------- */
+.btn-warning {
+    color: #382300;
+    background: #f5c66b;
+}
+
+.btn-warning:hover {
+    color: #382300;
+    background: #eab650;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.alert,
+.empty-state {
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    background: var(--color-white);
+}
+
+.alert-success {
+    border-color: #a7d6ba;
+    color: #155d39;
+    background: var(--color-primary-soft);
+}
+
+.alert-error {
+    border-color: #f1b8bf;
+    color: #8c1d2b;
+    background: var(--color-danger-soft);
+}
+
+.alert-info {
+    border-color: #b8d5c6;
+    background: #f0f7f3;
+}
+
+.alert ul {
+    margin: 0;
+    padding-left: 1.25rem;
+}
+
+.empty-state {
+    color: var(--color-muted);
+    text-align: center;
+}
+
 .table-wrapper {
-    overflow-x: auto;              /* sur petit écran, le tableau défile */
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background: var(--color-white);
 }
 
 table {
@@ -175,50 +362,124 @@ table {
     background: var(--color-white);
 }
 
+caption {
+    padding: 1rem;
+    color: var(--color-text);
+    font-weight: 700;
+    text-align: left;
+}
+
 th,
 td {
-    padding: 0.75rem;
-    text-align: left;
+    padding: 0.85rem 1rem;
     border-bottom: 1px solid var(--color-border);
+    text-align: left;
+    vertical-align: middle;
+}
+
+th {
+    color: #35453d;
+    background: #f0f5f2;
+    font-size: 0.9rem;
     white-space: nowrap;
 }
 
-/* ---------- 9. Messages et badges ---------- */
-.alert {
-    padding: var(--space);
-    margin-bottom: var(--space);
-    border-radius: var(--radius);
-    border: 1px solid var(--color-border);
-    background: var(--color-white);
+tbody tr:last-child td {
+    border-bottom: 0;
 }
 
-.alert-success { border-color: var(--color-primary); }
-.alert-error   { border-color: var(--color-danger); color: var(--color-danger); }
+tbody tr:hover {
+    background: #fbfdfb;
+}
 
-.badge {
+.table-image {
+    width: 76px;
+    height: 56px;
+    border-radius: 7px;
+    object-fit: cover;
+}
+
+.details-list {
+    display: grid;
+    grid-template-columns: minmax(110px, 0.35fr) 1fr;
+    gap: 0.65rem 1rem;
+    margin: 1.5rem 0;
+}
+
+.details-list dt {
+    color: var(--color-muted);
+    font-weight: 600;
+}
+
+.details-list dd {
+    margin: 0;
+    font-weight: 650;
+}
+
+.reservation-number {
     display: inline-block;
-    padding: 0.2rem 0.6rem;
-    font-size: 0.85rem;
-    border-radius: 999px;
-    color: var(--color-white);
+    padding: 0.15rem 0.55rem;
+    border-radius: 6px;
+    color: var(--color-primary-dark);
+    background: var(--color-primary-soft);
+    font-size: 1.1em;
 }
 
-.badge-accepted { background: var(--color-primary); }
-.badge-pending  { background: var(--color-warning); }
-.badge-rejected { background: var(--color-danger); }
+.auth-panel {
+    width: min(100%, 440px);
+    margin: 2rem auto;
+}
 
-/* ---------- 10. Responsive ---------- */
+.auth-panel .form-group:last-of-type {
+    margin-bottom: 1.25rem;
+}
 
-/* Tablette (≥ 768px) : 2 colonnes */
-@media (min-width: 768px) {
-    .grid {
-        grid-template-columns: repeat(2, 1fr);
+.bike-summary {
+    display: grid;
+    grid-template-columns: minmax(180px, 0.8fr) 1.2fr;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.bike-summary img {
+    width: 100%;
+    max-height: 250px;
+    border-radius: 9px;
+    object-fit: cover;
+}
+
+@media (max-width: 640px) {
+    .header .container {
+        align-items: flex-start;
     }
-}
 
-/* PC (≥ 1024px) : 3 colonnes */
-@media (min-width: 1024px) {
-    .grid {
-        grid-template-columns: repeat(3, 1fr);
+    .nav {
+        width: 100%;
+        gap: 0.2rem;
+    }
+
+    .nav-user {
+        width: 100%;
+        padding: 0.25rem 0.6rem;
+    }
+
+    .form-grid,
+    .bike-summary {
+        grid-template-columns: 1fr;
+    }
+
+    th,
+    td {
+        padding: 0.7rem;
+    }
+
+    .details-list {
+        grid-template-columns: 1fr;
+        gap: 0.15rem;
+    }
+
+    .details-list dd {
+        margin-bottom: 0.7rem;
     }
 }

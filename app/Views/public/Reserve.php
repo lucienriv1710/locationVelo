@@ -14,64 +14,86 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Réserver un vélo - Location de vélos</title>
+    <link rel="stylesheet" href="public/assets/css/style.css">
 </head>
 <body>
 <?php require __DIR__ . '/../layouts/public_menu.php'; ?>
-<h1>Réserver le vélo <?= htmlspecialchars($bike['registration_number'], ENT_QUOTES, 'UTF-8') ?></h1>
-
-<?php if (!empty($bike['photo'])): ?>
-    <img src="public/assets/img/bikes/<?= rawurlencode($bike['photo']) ?>"
-         alt="Vélo <?= htmlspecialchars($bike['registration_number'], ENT_QUOTES, 'UTF-8') ?>"
-         width="300">
-<?php endif; ?>
-
-<?php /* Dates déjà prises : aide le citoyen à choisir une période libre. */ ?>
-<?php if ($periodes): ?>
-    <h2>Déjà réservé</h2>
-    <ul>
-        <?php foreach ($periodes as $p): ?>
-            <li>
-                du <?= htmlspecialchars(date('d/m/Y', strtotime($p['start_date'])), ENT_QUOTES, 'UTF-8') ?>
-                au <?= htmlspecialchars(date('d/m/Y', strtotime($p['end_date'])), ENT_QUOTES, 'UTF-8') ?>
-            </li>
-        <?php endforeach; ?>
-    </ul>
-<?php endif; ?>
-
-<?php if ($erreurs): ?>
-    <div role="alert">
-        <ul>
-            <?php foreach ($erreurs as $e): ?>
-                <li><?= htmlspecialchars($e, ENT_QUOTES, 'UTF-8') ?></li>
-            <?php endforeach; ?>
-        </ul>
+<main class="container">
+    <div class="page-intro">
+        <h1>Réserver un vélo</h1>
+        <p>Complète le formulaire pour envoyer ta demande.</p>
     </div>
-<?php endif; ?>
 
-<form method="post" action="index.php?page=reserve">
-    <!-- Champ caché : renvoie l'id du vélo au contrôleur avec le formulaire. -->
-    <input type="hidden" name="bike_id" value="<?= (int) $bike['bike_id'] ?>">
+    <section class="panel bike-summary">
+        <?php if (!empty($bike['photo'])): ?>
+            <img src="public/assets/img/bikes/<?= rawurlencode($bike['photo']) ?>"
+                 alt="Vélo <?= htmlspecialchars($bike['registration_number'], ENT_QUOTES, 'UTF-8') ?>">
+        <?php endif; ?>
+        <div>
+            <h2>Vélo <?= htmlspecialchars($bike['registration_number'], ENT_QUOTES, 'UTF-8') ?></h2>
+            <a href="index.php">← Retour aux vélos</a>
+        </div>
+    </section>
 
-    <label for="name">Nom et prénom</label>
-    <input type="text" id="name" name="name" maxlength="255" required
-           value="<?= htmlspecialchars($valeurs['name'], ENT_QUOTES, 'UTF-8') ?>">
+    <?php /* Dates déjà prises : aide le citoyen à choisir une période libre. */ ?>
+    <?php if ($periodes): ?>
+        <section class="alert alert-info">
+            <strong>Déjà réservé</strong>
+            <ul>
+                <?php foreach ($periodes as $p): ?>
+                    <li>
+                        du <?= htmlspecialchars(date('d/m/Y', strtotime($p['start_date'])), ENT_QUOTES, 'UTF-8') ?>
+                        au <?= htmlspecialchars(date('d/m/Y', strtotime($p['end_date'])), ENT_QUOTES, 'UTF-8') ?>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+        </section>
+    <?php endif; ?>
 
-    <label for="email">E-mail</label>
-    <input type="email" id="email" name="email" maxlength="255" required
-           value="<?= htmlspecialchars($valeurs['email'], ENT_QUOTES, 'UTF-8') ?>">
+    <?php if ($erreurs): ?>
+        <div class="alert alert-error" role="alert">
+            <ul>
+                <?php foreach ($erreurs as $e): ?>
+                    <li><?= htmlspecialchars($e, ENT_QUOTES, 'UTF-8') ?></li>
+                <?php endforeach; ?>
+            </ul>
+        </div>
+    <?php endif; ?>
 
-    <!-- min = aujourd'hui : le navigateur bloque les dates passées (le contrôleur revérifie quand même). -->
-    <label for="start_date">Du</label>
-    <input type="date" id="start_date" name="start_date" required min="<?= date('Y-m-d') ?>"
-           value="<?= htmlspecialchars($valeurs['start_date'], ENT_QUOTES, 'UTF-8') ?>">
+    <form class="panel form-grid" method="post" action="index.php?page=reserve">
+        <!-- Champ caché : renvoie l'id du vélo au contrôleur avec le formulaire. -->
+        <input type="hidden" name="bike_id" value="<?= (int) $bike['bike_id'] ?>">
 
-    <label for="end_date">Au</label>
-    <input type="date" id="end_date" name="end_date" required min="<?= date('Y-m-d') ?>"
-           value="<?= htmlspecialchars($valeurs['end_date'], ENT_QUOTES, 'UTF-8') ?>">
+        <div class="form-group">
+            <label for="name">Nom et prénom</label>
+            <input type="text" id="name" name="name" maxlength="255" required
+                   value="<?= htmlspecialchars($valeurs['name'], ENT_QUOTES, 'UTF-8') ?>">
+        </div>
 
-    <button type="submit">Envoyer ma demande</button>
-</form>
+        <div class="form-group">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" maxlength="255" required
+                   value="<?= htmlspecialchars($valeurs['email'], ENT_QUOTES, 'UTF-8') ?>">
+        </div>
 
-<p><a href="index.php">Retour aux vélos</a></p>
+        <!-- min = aujourd'hui : le navigateur bloque les dates passées (le contrôleur revérifie quand même). -->
+        <div class="form-group">
+            <label for="start_date">Du</label>
+            <input type="date" id="start_date" name="start_date" required min="<?= date('Y-m-d') ?>"
+                   value="<?= htmlspecialchars($valeurs['start_date'], ENT_QUOTES, 'UTF-8') ?>">
+        </div>
+
+        <div class="form-group">
+            <label for="end_date">Au</label>
+            <input type="date" id="end_date" name="end_date" required min="<?= date('Y-m-d') ?>"
+                   value="<?= htmlspecialchars($valeurs['end_date'], ENT_QUOTES, 'UTF-8') ?>">
+        </div>
+
+        <div class="form-group form-group-full">
+            <button type="submit">Envoyer ma demande</button>
+        </div>
+    </form>
+
+</main>
 </body>
 </html>
