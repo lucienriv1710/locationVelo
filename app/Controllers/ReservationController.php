@@ -12,12 +12,14 @@ use App\Models\Reservation;
  */
 class ReservationController
 {
-    /** page=reservations (employé connecté) : liste des demandes en attente. */
+    /** page=reservations (employé connecté) : demandes en attente + historique des demandes traitées. */
     public function index(): void
     {
         Auth::requireLogin();
 
-        $reservations = (new Reservation())->pending();
+        $model = new Reservation();
+        $reservations = $model->pending();
+        $traitees = $model->processed();
         require __DIR__ . '/../Views/admin/Reservation.php';
     }
 

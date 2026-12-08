@@ -45,6 +45,28 @@ class Reservation
     }
 
     /**
+     * Réservations déjà traitées (acceptées ou refusées), des plus récentes aux plus anciennes,
+     * avec l'immatriculation du vélo et le prénom de l'employé qui les a traitées.
+     * LEFT JOIN sur users : si le compte de l'employé a été supprimé (processed_by = NULL),
+     * la réservation reste affichée.
+     */
+    public function processed(): array
+    {
+        $sql = <<<'SQL'
+            SELECT r.res_id, r.res_num, r.start_date, r.end_date, r.status,
+                   r.citizen_name, r.citizen_email, b.registration_number,
+                   u.firstname AS processed_by_name
+            FROM reservations AS r
+            INNER JOIN bikes AS b ON b.bike_id = r.bike_id
+            LEFT JOIN users AS u ON u.user_id = r.processed_by
+            WHERE r.status IN ('accepted', 'rejected')
+            ORDER BY r.start_date DESC
+            SQL;
+
+        return $this->db->query($sql)->fetchAll();
+    }
+
+    /**
      * Accepte ou refuse une réservation et retient quel employé l'a traitée.
      * « AND status = 'pending' » : une réservation déjà traitée ne peut pas être modifiée.
      */

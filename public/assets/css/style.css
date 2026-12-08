@@ -483,3 +483,155 @@ tbody tr:hover {
         margin-bottom: 0.7rem;
     }
 }
+
+/* ==========================================================================
+   Accueil public : grille des vélos disponibles
+   1 colonne sur mobile, 2 sur tablette, 3 sur ordinateur.
+   ========================================================================== */
+
+.hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: clamp(1.25rem, 4vw, 2rem);
+    margin-bottom: 2rem;
+    border-radius: var(--radius);
+    color: var(--color-white);
+    background: linear-gradient(135deg, var(--color-primary) 0%, #1f8a63 100%);
+    box-shadow: 0 10px 30px rgb(23 107 77 / 20%);
+}
+
+.hero h1 {
+    margin-bottom: 0.4rem;
+}
+
+.hero p {
+    max-width: 52ch;
+    margin: 0;
+    color: rgb(255 255 255 / 88%);
+}
+
+.hero-count {
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 16%);
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.bike-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+@media (min-width: 640px) {
+    .bike-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 960px) {
+    .bike-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.bike-card {
+    display: flex;
+    flex-direction: column;
+    transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.bike-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgb(26 55 41 / 12%);
+}
+
+.bike-card-media {
+    position: relative;
+}
+
+.bike-card img,
+.bike-card-placeholder {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: #e8eeea;
+}
+
+.bike-card-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-muted);
+    font-weight: 600;
+}
+
+.badge-available {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    color: var(--color-primary-dark);
+    background: rgb(255 255 255 / 92%);
+    font-size: 0.8rem;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+}
+
+/* La carte prend toute la hauteur : le bouton reste aligné en bas sur une même ligne de cartes. */
+.bike-card .card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.bike-card h2 {
+    margin-bottom: 0.1rem;
+    font-size: 1.15rem;
+}
+
+.bike-card .muted {
+    margin: 0 0 1rem;
+    font-size: 0.9rem;
+}
+
+.bike-card .btn {
+    width: 100%;
+    margin-top: auto;
+}
+
+/* ==========================================================================
+   Tableau de bord : historique des réservations traitées
+   ========================================================================== */
+
+.section-title {
+    margin-top: 2.5rem;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.badge-accepted {
+    color: #155d39;
+    background: var(--color-primary-soft);
+}
+
+.badge-rejected {
+    color: #8c1d2b;
+    background: var(--color-danger-soft);
+}
