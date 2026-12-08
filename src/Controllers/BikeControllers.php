@@ -44,15 +44,20 @@ class BikeControllers
             // 2. Photo (facultative) : seulement si un fichier a été envoyé.
             if ($erreur === '' && isset($_FILES['photo']) && $_FILES['photo']['error'] !== UPLOAD_ERR_NO_FILE) {
                 $fichier = $_FILES['photo'];
-                $typesAcceptes = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
+                $typesAcceptes = [
+                    IMAGETYPE_JPEG => 'jpg',
+                    IMAGETYPE_PNG => 'png',
+                    IMAGETYPE_WEBP => 'webp',
+                ];
 
                 if ($fichier['error'] !== UPLOAD_ERR_OK || $fichier['size'] > 5 * 1024 * 1024) {
                     $erreur = 'La photo est invalide ou dépasse 5 Mo';
                 } else {
-                    // Vrai type du fichier (lu dans son contenu).
-                    $type = mime_content_type($fichier['tmp_name']);
+                    // Détecte le format réel de l'image à partir de son contenu.
+                    $imageInfo = getimagesize($fichier['tmp_name']);
+                    $type = $imageInfo[2] ?? null;
 
-                    if (!isset($typesAcceptes[$type])) {
+                    if ($type === null || !isset($typesAcceptes[$type])) {
                         $erreur = 'La photo doit être au format JPG, PNG ou WEBP';
                     } else {
                         // Nouveau nom unique, puis déplacement dans le dossier des photos.
